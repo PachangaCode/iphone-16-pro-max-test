@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>iPhone 16 Pro Max — Titanio Negro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink: #050507;
+    --ink-2: #0a0a0d;
+    --ink-3: #111117;
+    --line: rgba(255,255,255,.07);
+    --line-2: rgba(255,255,255,.14);
+    --text: #e9ebee;
+    --mute: #8b8e95;
+    --dim: #55585f;
+    --ti-hi: #e1e4e9;
+    --ti: #9fa3a9;
+    --ti-lo: #3b3e44;
+    --ember: #d4a574;
+    --ember-soft: rgba(212,165,116,.18);
+    --bronze-deep: #8a6a3d;
+    --space-1: 6px;  --space-2: 12px;  --space-3: 20px;
+    --space-4: 32px; --space-5: 52px;  --space-6: 84px;
+    --space-7: 140px;
+  }
+
+  html{ scroll-behavior: smooth; }
+  html,body{ background: var(--ink); color: var(--text); }
+  body{
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01","ss02","cv11";
+  }
+
+  .serif{ font-family:'Instrument Serif', ui-serif, Georgia, serif; font-weight:400; letter-spacing: -0.015em; }
+  .serif-it{ font-family:'Instrument Serif', ui-serif, Georgia, serif; font-style: italic; font-weight:400; letter-spacing:-0.02em; }
+  .mono{ font-family:'Geist Mono', ui-monospace, monospace; }
+
+  .track-tight{ letter-spacing:-0.04em; }
+  .track-tighter{ letter-spacing:-0.055em; }
+  .track-wide{ letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* --- Ambient: grain + radial glows ---------------------------------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:60;
+    opacity:.055; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .halo{ position:absolute; inset:-1px; pointer-events:none; }
+  .halo.ember{
+    background:
+      radial-gradient(60% 40% at 20% 10%, rgba(212,165,116,.10), transparent 60%),
+      radial-gradient(50% 50% at 85% 0%, rgba(160,180,210,.06), transparent 60%);
+  }
+  .halo.cool{
+    background:
+      radial-gradient(40% 55% at 80% 30%, rgba(200,215,235,.07), transparent 65%),
+      radial-gradient(30% 40% at 15% 70%, rgba(212,165,116,.06), transparent 70%);
+  }
+
+  /* --- Type scale --------------------------------------------------------- */
+  .h-display{ font-size: clamp(64px, 11vw, 204px); line-height: .88; }
+  .h-eyebrow{ font-size: 11px; letter-spacing:.2em; text-transform:uppercase; color: var(--mute); }
+  .h-eyebrow .dot{ width:5px; height:5px; border-radius:999px; background: var(--ember); display:inline-block; vertical-align:middle; margin-right:8px; box-shadow: 0 0 14px var(--ember-soft); }
+
+  /* --- Surfaces ----------------------------------------------------------- */
+  .surface{ background: linear-gradient(180deg, var(--ink-2), var(--ink)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .card{ background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 60%), var(--ink-2); border:1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 40px 80px -40px rgba(0,0,0,.9); }
+  .hairline{ border-color: var(--line); }
+
+  /* --- Buttons ------------------------------------------------------------ */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding: 13px 22px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; letter-spacing:.01em;
+    transition: transform .25s cubic-bezier(.2,.9,.25,1), background-color .2s ease, box-shadow .3s ease, color .2s ease;
+    will-change: transform;
+  }
+  .btn:active{ transform: translateY(1px) scale(.985); }
+  .btn:focus-visible{ outline: 2px solid var(--ember); outline-offset: 3px; }
+
+  .btn-primary{
+    background: linear-gradient(180deg,#f5f7fb,#cdd3dc 90%); color:#0a0a0d;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 -12px 24px -12px rgba(0,0,0,.5) inset, 0 18px 30px -18px rgba(180,195,215,.35);
+  }
+  .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 -14px 28px -12px rgba(0,0,0,.55) inset, 0 22px 36px -18px rgba(180,195,215,.55); }
+
+  .btn-ghost{ color: var(--text); border:1px solid var(--line-2); }
+  .btn-ghost:hover{ border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+
+  .btn-ember{
+    color: var(--ember); border:1px solid rgba(212,165,116,.4);
+    background: linear-gradient(180deg, rgba(212,165,116,.05), transparent);
+  }
+  .btn-ember:hover{ color:#f3d9b0; border-color: rgba(212,165,116,.8); box-shadow: 0 0 0 4px rgba(212,165,116,.08), 0 14px 30px -10px rgba(212,165,116,.2); transform: translateY(-1px); }
+
+  /* arrow slide */
+  .arrow-link{ position:relative; display:inline-flex; align-items:center; gap:10px; color: var(--text); }
+  .arrow-link svg{ transition: transform .35s cubic-bezier(.2,.9,.25,1); }
+  .arrow-link:hover svg{ transform: translateX(6px); }
+  .arrow-link::after{ content:''; position:absolute; left:0; right:28px; bottom:-4px; height:1px; background: currentColor; transform: scaleX(.35); transform-origin:left; transition: transform .45s cubic-bezier(.2,.9,.25,1); opacity:.6;}
+  .arrow-link:hover::after{ transform: scaleX(1); opacity:1; }
+
+  /* nav */
+  .nav-link{ font-size: 13px; color: var(--mute); transition: color .2s; }
+  .nav-link:hover{ color: var(--text); }
+  .nav-link:focus-visible{ outline: 1px solid var(--ember); outline-offset: 6px; border-radius: 2px; }
+
+  /* --- Reveal on load ----------------------------------------------------- */
+  @keyframes rise { from{ opacity:0; transform: translateY(22px) } to { opacity:1; transform:none } }
+  @keyframes fade { from{ opacity:0 } to { opacity:1 } }
+  @keyframes glow { 0%,100%{ opacity:.6 } 50%{ opacity:1 } }
+  .reveal{ opacity:0; animation: rise 1.1s cubic-bezier(.2,.9,.25,1) forwards; }
+  .reveal-fade{ opacity:0; animation: fade 1.4s ease forwards; }
+  .d1{ animation-delay: .05s } .d2{ animation-delay: .18s } .d3{ animation-delay: .32s }
+  .d4{ animation-delay: .48s } .d5{ animation-delay: .66s } .d6{ animation-delay: .86s }
+
+  /* marquee */
+  .marquee{ overflow:hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track{ display:flex; gap: 52px; animation: slide 44s linear infinite; width: max-content; }
+  @keyframes slide { from{ transform: translateX(0) } to { transform: translateX(-50%) } }
+
+  /* device glow + float */
+  @keyframes bob { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-10px) } }
+  .device-float{ animation: bob 8s ease-in-out infinite; }
+
+  /* feature tile hover */
+  .tile{ transition: transform .4s cubic-bezier(.2,.9,.25,1), border-color .3s; }
+  .tile:hover{ transform: translateY(-4px); border-color: rgba(255,255,255,.18); }
+
+  /* section divider number */
+  .chapter-num{ font-size: 12px; color: var(--dim); letter-spacing:.3em; }
+
+  /* table */
+  .spec-row{ border-top: 1px solid var(--line); display:grid; grid-template-columns: 1fr 2fr; gap:24px; padding: 22px 0; align-items: baseline; }
+  .spec-row dt{ color: var(--mute); font-size: 12px; letter-spacing:.16em; text-transform:uppercase; }
+  .spec-row dd{ font-size: 16px; color: var(--text); }
+
+  /* cursor glow */
+  .cursor-glow{ position: fixed; width: 520px; height: 520px; border-radius:50%; pointer-events:none; z-index:1; opacity:.35;
+    background: radial-gradient(circle, rgba(212,165,116,.18), rgba(150,170,200,.05) 40%, transparent 70%);
+    transform: translate(-50%,-50%); filter: blur(10px); transition: opacity .3s;
+  }
+
+  /* specs glyph stripes */
+  .stripe{ background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 8px); }
+
+  /* subtle iphone floor reflection */
+  .device-floor{ background: radial-gradient(60% 40% at 50% 0%, rgba(212,216,221,.06), transparent 70%); filter: blur(6px); }
+
+  ::selection{ background: rgba(212,165,116,.35); color:#fff; }
+
+  /* --- Scroll-triggered reveals (intensified) ----------------------- */
+  @keyframes fxRise   { from{ opacity:0; transform: translateY(36px) } to { opacity:1; transform:none } }
+  @keyframes fxSlideL { from{ opacity:0; transform: translateX(-44px) } to { opacity:1; transform:none } }
+  @keyframes fxSlideR { from{ opacity:0; transform: translateX(44px) }  to { opacity:1; transform:none } }
+  @keyframes fxScale  { from{ opacity:0; transform: scale(.94) translateY(20px); filter: blur(8px) }
+                        to  { opacity:1; transform:none; filter: blur(0) } }
+  @keyframes fxWord   { from{ opacity:0; transform: translateY(0.4em) rotate(2deg); filter: blur(6px) }
+                        to  { opacity:1; transform:none; filter: blur(0) } }
+
+  .fx-rise,.fx-slide-l,.fx-slide-r,.fx-scale{ opacity:0; will-change: transform, opacity; }
+  .fx-rise.in-view   { animation: fxRise   1.2s cubic-bezier(.22,1,.36,1) forwards; }
+  .fx-slide-l.in-view{ animation: fxSlideL 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+  .fx-slide-r.in-view{ animation: fxSlideR 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+  .fx-scale.in-view  { animation: fxScale  1.4s cubic-bezier(.22,1,.36,1) forwards; }
+
+  /* word-split reveals on big headings */
+  .fx-words > span{ display:inline-block; opacity:0; }
+  .fx-words.in-view > span{ animation: fxWord .95s cubic-bezier(.22,1,.36,1) forwards; }
+  .fx-words.in-view > span:nth-child(1){ animation-delay:.05s }
+  .fx-words.in-view > span:nth-child(2){ animation-delay:.16s }
+  .fx-words.in-view > span:nth-child(3){ animation-delay:.28s }
+  .fx-words.in-view > span:nth-child(4){ animation-delay:.40s }
+  .fx-words.in-view > span:nth-child(5){ animation-delay:.52s }
+  .fx-words.in-view > span:nth-child(6){ animation-delay:.64s }
+  .fx-words.in-view > span:nth-child(7){ animation-delay:.76s }
+  .fx-words.in-view > span:nth-child(8){ animation-delay:.88s }
+
+  /* stagger utilities for scroll reveals */
+  .fx-s1{ animation-delay:.08s } .fx-s2{ animation-delay:.2s } .fx-s3{ animation-delay:.34s }
+  .fx-s4{ animation-delay:.5s }  .fx-s5{ animation-delay:.68s }
+
+  /* --- Hero device: entrance + sonar ring pulses + halo breathing --- */
+  @keyframes deviceEnter {
+    0%   { opacity:0; transform: translateY(60px) scale(.9); filter: blur(14px); }
+    60%  { opacity:1; filter: blur(0); }
+    100% { opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  .device-enter{ opacity:0; animation: deviceEnter 1.8s cubic-bezier(.22,1,.36,1) .35s forwards; }
+
+  @keyframes ringPulse {
+    0%   { transform: scale(.2); opacity:0; }
+    25%  { opacity:1; }
+    100% { transform: scale(1.15); opacity:0; }
+  }
+  @keyframes emberPulse {
+    0%,100%{ transform: scale(1); opacity:.85; }
+    50%    { transform: scale(1.18); opacity:1; }
+  }
+  .ring{ transform-box: fill-box; transform-origin: center; animation: ringPulse 4.5s cubic-bezier(.4,0,.2,1) infinite; }
+  .ring-1{ animation-delay: 0s }
+  .ring-2{ animation-delay: .6s }
+  .ring-3{ animation-delay: 1.2s }
+  .ring-4{ animation-delay: 1.8s }
+  .ring-5{ animation-delay: 2.4s }
+  .ember-core{ transform-box: fill-box; transform-origin: center; animation: emberPulse 2.6s ease-in-out infinite; }
+
+  @keyframes haloPulse { 0%,100%{ opacity:.7; transform: scale(1) } 50%{ opacity:1; transform: scale(1.06) } }
+  .halo-pulse{ animation: haloPulse 6s ease-in-out infinite; transform-origin:center; }
+
+  @media (prefers-reduced-motion: reduce){
+    .fx-rise,.fx-slide-l,.fx-slide-r,.fx-scale,.fx-words > span{ opacity:1 !important; animation:none !important; transform:none !important; filter:none !important; }
+    .device-enter,.ring,.ember-core,.halo-pulse,.device-float{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
+  }
+
+  @media (max-width: 760px){
+    .h-display{ font-size: 64px; }
+    .spec-row{ grid-template-columns: 1fr; gap:6px; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- grain overlay + cursor glow -->
+<div class="grain"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- =============================== NAV =============================== -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl" style="background: rgba(5,5,7,.55); border-bottom:1px solid var(--line);">
+  <div class="max-w-[1320px] mx-auto px-6 h-[58px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 group" aria-label="Apple">
+      <svg width="15" height="18" viewBox="0 0 17 20" fill="none" aria-hidden="true" class="opacity-95 group-hover:opacity-100 transition-opacity">
+        <path d="M13.33 10.62c-.02-2.2 1.8-3.26 1.88-3.3-1.02-1.5-2.62-1.7-3.18-1.72-1.36-.14-2.64.8-3.33.8-.7 0-1.76-.78-2.88-.76C4.26 5.66 2.9 6.45 2.16 7.76c-1.52 2.64-.38 6.52 1.08 8.66.72 1.04 1.56 2.22 2.68 2.18 1.08-.04 1.48-.7 2.78-.7s1.67.7 2.8.68c1.16-.02 1.9-1.06 2.6-2.1.84-1.2 1.18-2.38 1.2-2.44-.03-.02-2.28-.88-2.3-3.42zM11.1 3.7c.6-.73 1.01-1.74.9-2.74-.86.04-1.93.58-2.56 1.3-.56.64-1.06 1.68-.92 2.66.97.07 1.96-.49 2.58-1.22z" fill="currentColor"/>
+      </svg>
+      <span class="text-[13px] tracking-tight text-white/90">iPhone <span class="text-[var(--mute)]">/</span> 16 Pro Max</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#titanium" class="nav-link">Titanio</a>
+      <a href="#camera" class="nav-link">Cámara</a>
+      <a href="#chip" class="nav-link">Chip</a>
+      <a href="#display" class="nav-link">Pantalla</a>
+      <a href="#specs" class="nav-link">Specs</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#specs" class="nav-link hidden sm:inline">Comparar</a>
+      <a href="#buy" class="btn btn-primary !py-2 !px-4 !text-[12px]">Comprar<span class="opacity-60">›</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- =============================== HERO ============================== -->
+<section class="relative pt-[112px] pb-[100px] overflow-hidden">
+  <div class="halo ember"></div>
+
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <!-- eyebrow row -->
+    <div class="flex items-center justify-between mb-10 reveal d1">
+      <div class="h-eyebrow"><span class="dot"></span>Presentando · Otoño 2026</div>
+      <div class="hidden md:flex items-center gap-6 text-[11px] tracking-widest uppercase text-[var(--dim)]">
+        <span>Cap. 01</span><span class="w-8 h-px bg-white/10"></span><span>Lanzamiento</span>
+      </div>
+    </div>
+
+    <!-- editorial huge title, asymmetric -->
+    <div class="grid grid-cols-12 gap-4 items-end">
+      <div class="col-span-12 md:col-span-9">
+        <h1 class="serif h-display track-tighter text-white">
+          <span class="reveal d2 inline-block">iPhone</span>
+          <span class="reveal d3 inline-block text-[var(--mute)]">16 Pro Max.</span><br/>
+          <span class="reveal-fade d4 inline-block serif-it text-[var(--ember)]" style="line-height:1;">Titanio</span>
+          <span class="reveal d5 inline-block">negro.</span>
+        </h1>
+      </div>
+      <div class="col-span-12 md:col-span-3 pb-6 md:pb-10 reveal d6">
+        <p class="mono text-[11px] tracking-[0.2em] uppercase text-[var(--mute)] mb-4">Edición 01 / IV</p>
+        <p class="text-[14px] text-[var(--mute)] leading-[1.7] max-w-[280px]">
+          Un cuerpo forjado en titanio grado 5. El chip más avanzado de Apple. Una cámara que filma como el cine.
+        </p>
+      </div>
+    </div>
+
+    <!-- hero visual + side column -->
+    <div class="mt-[60px] grid grid-cols-12 gap-8 items-center">
+
+      <!-- left meta column -->
+      <aside class="col-span-12 md:col-span-3 order-2 md:order-1 reveal d4">
+        <div class="space-y-8">
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-2">MATERIAL</div>
+            <div class="serif text-[28px] leading-none">Titanio grado 5</div>
+            <div class="text-[12px] text-[var(--mute)] mt-1">Acabado PVD micro-arenado</div>
+          </div>
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-2">PESO</div>
+            <div class="serif text-[28px] leading-none">199 <span class="text-[var(--mute)] text-[16px] align-baseline mono">g</span></div>
+          </div>
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-2">PANTALLA</div>
+            <div class="serif text-[28px] leading-none">6,9<span class="mono text-[16px] text-[var(--mute)]">″</span></div>
+            <div class="text-[12px] text-[var(--mute)] mt-1">Super Retina XDR · ProMotion 120 Hz</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- center device -->
+      <figure class="col-span-12 md:col-span-6 order-1 md:order-2 relative device-enter">
+        <!-- backdrop arc -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-[420px] h-[420px] rounded-full halo-pulse" style="background: radial-gradient(closest-side, rgba(212,165,116,.22), transparent 70%); filter: blur(20px);"></div>
+        </div>
+        <div class="relative device-float">
+          <!-- iPhone SVG -->
+          <svg viewBox="0 0 360 720" width="100%" class="block mx-auto drop-shadow-[0_40px_80px_rgba(0,0,0,0.6)]" style="max-width:340px">
+            <defs>
+              <linearGradient id="ti" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2a2c30"/>
+                <stop offset="22%" stop-color="#52555b"/>
+                <stop offset="50%" stop-color="#1c1e22"/>
+                <stop offset="78%" stop-color="#4a4d53"/>
+                <stop offset="100%" stop-color="#111317"/>
+              </linearGradient>
+              <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0c0d10"/>
+                <stop offset="50%" stop-color="#050507"/>
+                <stop offset="100%" stop-color="#0c0d10"/>
+              </linearGradient>
+              <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(255,255,255,.35)"/>
+                <stop offset="8%" stop-color="rgba(255,255,255,0)"/>
+                <stop offset="92%" stop-color="rgba(255,255,255,0)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,.25)"/>
+              </linearGradient>
+              <radialGradient id="lens" cx="50%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#0a0a0d"/>
+                <stop offset="62%" stop-color="#16181c"/>
+                <stop offset="100%" stop-color="#2c2f34"/>
+              </radialGradient>
+              <radialGradient id="lensHi" cx="30%" cy="22%" r="30%">
+                <stop offset="0%" stop-color="rgba(170,195,230,.7)"/>
+                <stop offset="100%" stop-color="rgba(170,195,230,0)"/>
+              </radialGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="0.6"/></filter>
+            </defs>
+
+            <!-- body (titanium frame) -->
+            <rect x="10" y="10" width="340" height="700" rx="56" fill="url(#ti)"/>
+            <!-- inner bezel glow -->
+            <rect x="10" y="10" width="340" height="700" rx="56" fill="url(#edge)" opacity=".8"/>
+            <!-- screen -->
+            <rect x="22" y="22" width="316" height="676" rx="46" fill="url(#screen)"/>
+            <!-- dynamic island -->
+            <rect x="148" y="42" width="64" height="22" rx="11" fill="#000"/>
+            <circle cx="195" cy="53" r="3" fill="#0a0a0d" stroke="rgba(140,170,210,.25)" stroke-width=".5"/>
+            <!-- screen faint reflection -->
+            <path d="M30 30 Q90 300 60 540 L30 540 Z" fill="rgba(255,255,255,.015)"/>
+            <path d="M330 36 Q300 220 326 420 L338 420 L338 36 Z" fill="rgba(255,255,255,.02)"/>
+
+            <!-- abstract wallpaper: concentric rings + ember glow -->
+            <g transform="translate(180 360)" opacity=".85">
+              <circle class="ring ring-1" r="140" fill="none" stroke="rgba(212,165,116,.08)" stroke-width="1.2"/>
+              <circle class="ring ring-2" r="110" fill="none" stroke="rgba(212,165,116,.12)" stroke-width="1.2"/>
+              <circle class="ring ring-3" r="82"  fill="none" stroke="rgba(212,165,116,.22)" stroke-width="1.2"/>
+              <circle class="ring ring-4" r="56"  fill="none" stroke="rgba(212,165,116,.32)" stroke-width="1.2"/>
+              <circle class="ring ring-5" r="32"  fill="none" stroke="rgba(212,165,116,.5)"  stroke-width="1.2"/>
+              <circle class="ember-core"  r="12"  fill="rgba(212,165,116,.85)" filter="url(#soft)"/>
+              <circle r="4" fill="#ffe7c2"/>
+            </g>
+
+            <!-- bottom ui line -->
+            <rect x="150" y="680" width="60" height="3" rx="1.5" fill="rgba(255,255,255,.35)"/>
+
+            <!-- side buttons -->
+            <rect x="6" y="180" width="4" height="40" rx="1.5" fill="#2a2c30"/>
+            <rect x="6" y="240" width="4" height="72" rx="1.5" fill="#2a2c30"/>
+            <rect x="6" y="330" width="4" height="72" rx="1.5" fill="#2a2c30"/>
+            <rect x="350" y="250" width="4" height="90" rx="1.5" fill="#2a2c30"/>
+          </svg>
+          <div class="device-floor h-16 mt-[-24px]"></div>
+        </div>
+
+        <!-- micro labels anchored around device -->
+        <div class="hidden md:block absolute left-[-30px] top-[90px] mono text-[10px] tracking-[0.22em] text-[var(--dim)]">
+          <span class="text-[var(--ember)]">◂</span> ACCIÓN · CÁMARA
+        </div>
+        <div class="hidden md:block absolute right-[-12px] bottom-[120px] mono text-[10px] tracking-[0.22em] text-[var(--dim)] text-right">
+          USB-C 3.2 <br/><span class="text-white/70">10 Gb/s</span>
+        </div>
+      </figure>
+
+      <!-- right meta column -->
+      <aside class="col-span-12 md:col-span-3 order-3 reveal d5">
+        <div class="space-y-8 md:text-right">
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-2">CHIP</div>
+            <div class="serif text-[28px] leading-none">A18 Pro</div>
+            <div class="text-[12px] text-[var(--mute)] mt-1">3 nm · 6 núcleos · Neural +40 %</div>
+          </div>
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-2">CÁMARA</div>
+            <div class="serif text-[28px] leading-none">48 <span class="mono text-[16px] text-[var(--mute)]">MP</span></div>
+            <div class="text-[12px] text-[var(--mute)] mt-1">Fusion · Teleobjetivo 5×</div>
+          </div>
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-2">AUTONOMÍA</div>
+            <div class="serif text-[28px] leading-none">33 <span class="mono text-[16px] text-[var(--mute)]">h</span></div>
+            <div class="text-[12px] text-[var(--mute)] mt-1">Reproducción de vídeo</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- hero CTAs -->
+    <div class="mt-16 flex flex-wrap items-center gap-4 reveal d6">
+      <a href="#buy" class="btn btn-primary">Comprar desde 1.469 €<span aria-hidden="true">→</span></a>
+      <a href="#titanium" class="btn btn-ember">Ver la película<span aria-hidden="true">▶</span></a>
+      <span class="ml-auto text-[12px] text-[var(--mute)] hidden md:inline">O desde <span class="text-white/90">40,80 €/mes</span> · 36 meses · 0 % TAE</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== MARQUEE SPECS ========================== -->
+<section class="py-5 border-y hairline" style="background: var(--ink-2);">
+  <div class="marquee">
+    <div class="marquee-track serif text-[var(--mute)]">
+      <span class="flex items-center gap-6 text-[22px]">Titanio grado 5 <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">A18 Pro · 3 nm <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">Teleobjetivo 5× <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">ProMotion 120 Hz <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">Apple Intelligence <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">Cámara de acción <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">USB-C 10 Gb/s <span class="text-[var(--ember)]">✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="flex items-center gap-6 text-[22px]">Titanio grado 5 <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">A18 Pro · 3 nm <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">Teleobjetivo 5× <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">ProMotion 120 Hz <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">Apple Intelligence <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">Cámara de acción <span class="text-[var(--ember)]">✦</span></span>
+      <span class="flex items-center gap-6 text-[22px]">USB-C 10 Gb/s <span class="text-[var(--ember)]">✦</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== TITANIUM =========================== -->
+<section id="titanium" class="relative py-[120px] surface overflow-hidden">
+  <div class="halo cool"></div>
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <div class="flex items-baseline justify-between mb-16">
+      <div class="h-eyebrow"><span class="dot"></span>Capítulo 02 · Material</div>
+      <span class="mono text-[11px] text-[var(--dim)]">02 / 09</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-10 items-end">
+      <div class="col-span-12 md:col-span-7">
+        <h2 class="serif track-tighter text-white fx-words" style="font-size: clamp(42px, 6.8vw, 112px); line-height:.92;">
+          <span>Ligero.</span> <span class="serif-it text-[var(--ember)]">Resistente.</span><br/>
+          <span>Fabricado</span> <span>para</span> <span class="text-[var(--mute)]">durar.</span>
+        </h2>
+      </div>
+      <div class="col-span-12 md:col-span-5 md:pb-6 fx-slide-r fx-s1">
+        <p class="text-[16px] text-[var(--mute)] leading-[1.75] max-w-[480px]">
+          Marco de titanio aeroespacial grado 5, el mismo que usa la NASA en sus misiones interplanetarias.
+          La parte trasera combina vidrio templado con un acabado texturizado mate que repele huellas.
+          Un objeto pensado para vivir en la mano durante años.
+        </p>
+        <div class="mt-8 flex items-center gap-6">
+          <a href="#" class="arrow-link text-[13px]"><span>Ver el proceso de fabricación</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- material callouts -->
+    <div class="grid grid-cols-12 gap-5 mt-20">
+      <article class="col-span-12 md:col-span-4 card p-8 tile fx-scale fx-s1">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-8">01 · MARCO</div>
+        <svg viewBox="0 0 120 120" width="110" height="110" class="mb-6">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4a4d53"/><stop offset="60%" stop-color="#1a1c20"/><stop offset="100%" stop-color="#6b6e74"/></linearGradient></defs>
+          <rect x="30" y="10" width="60" height="100" rx="14" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+          <rect x="30" y="10" width="60" height="100" rx="14" fill="none" stroke="rgba(212,165,116,.35)" stroke-width=".5"/>
+        </svg>
+        <h3 class="serif text-[24px] leading-[1.1] mb-3">Titanio grado 5</h3>
+        <p class="text-[14px] text-[var(--mute)] leading-[1.65]">El mismo material que en la estación espacial. Rigidez extrema con un peso que apenas notarás.</p>
+      </article>
+
+      <article class="col-span-12 md:col-span-4 card p-8 tile fx-scale fx-s2">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-8">02 · TRASERA</div>
+        <svg viewBox="0 0 120 120" width="110" height="110" class="mb-6">
+          <rect x="20" y="20" width="80" height="80" rx="18" fill="#0e1014" stroke="rgba(255,255,255,.08)"/>
+          <g transform="translate(60 60)">
+            <circle r="38" fill="none" stroke="rgba(255,255,255,.04)"/>
+            <circle r="26" fill="none" stroke="rgba(255,255,255,.05)"/>
+            <circle r="14" fill="none" stroke="rgba(212,165,116,.2)"/>
+          </g>
+        </svg>
+        <h3 class="serif text-[24px] leading-[1.1] mb-3">Vidrio nano-texturizado</h3>
+        <p class="text-[14px] text-[var(--mute)] leading-[1.65]">Acabado mate micro-arenado que resiste huellas y arañazos cotidianos sin perder profundidad visual.</p>
+      </article>
+
+      <article class="col-span-12 md:col-span-4 card p-8 tile fx-scale fx-s3">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-8">03 · RESISTENCIA</div>
+        <svg viewBox="0 0 120 120" width="110" height="110" class="mb-6">
+          <path d="M60 10 L108 30 V68 C108 92 84 110 60 118 C36 110 12 92 12 68 V30 Z" fill="none" stroke="#6b6e74" stroke-width="2"/>
+          <path d="M60 30 L88 40 V66 C88 82 74 94 60 98 C46 94 32 82 32 66 V40 Z" fill="none" stroke="rgba(212,165,116,.5)"/>
+          <path d="M48 66 L56 74 L74 54" fill="none" stroke="#e7ebef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="serif text-[24px] leading-[1.1] mb-3">IP68 · 6 m</h3>
+        <p class="text-[14px] text-[var(--mute)] leading-[1.65]">Resistencia al agua a seis metros durante 30 minutos. Polvo, lluvia, piscina. Sin preocuparte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CAMERA ============================== -->
+<section id="camera" class="relative py-[120px] overflow-hidden">
+  <div class="halo ember"></div>
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <div class="flex items-baseline justify-between mb-16">
+      <div class="h-eyebrow"><span class="dot"></span>Capítulo 03 · Cámara</div>
+      <span class="mono text-[11px] text-[var(--dim)]">03 / 09</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="serif track-tighter fx-words" style="font-size: clamp(42px, 6.4vw, 100px); line-height:.92;">
+          <span>Tres</span> <span class="serif-it text-[var(--ember)]">ojos</span><span>.</span><br/>
+          <span>Una</span> <span class="text-[var(--mute)]">mirada</span><span>.</span>
+        </h2>
+        <p class="mt-8 text-[16px] text-[var(--mute)] leading-[1.75] max-w-[560px] fx-rise fx-s1">
+          El nuevo sistema Pro Fusion combina tres objetivos meticulosamente calibrados.
+          Graba en ProRes 4K a 120 fps con perfil de color Log. Lo que ves es lo que quieres ver — y más.
+        </p>
+      </div>
+
+      <!-- big camera module diagram -->
+      <div class="col-span-12 md:col-span-6 flex items-center justify-center fx-scale fx-s2">
+        <svg viewBox="0 0 340 280" class="w-full max-w-[460px]" aria-hidden="true">
+          <defs>
+            <linearGradient id="mod" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1a1c20"/>
+              <stop offset="100%" stop-color="#0a0b0e"/>
+            </linearGradient>
+          </defs>
+          <!-- module body -->
+          <rect x="50" y="30" width="240" height="220" rx="42" fill="url(#mod)" stroke="rgba(255,255,255,.08)"/>
+          <rect x="50" y="30" width="240" height="220" rx="42" fill="none" stroke="rgba(212,165,116,.12)" stroke-width=".5"/>
+
+          <!-- 3 lenses -->
+          <g>
+            <circle cx="120" cy="90"  r="38" fill="url(#lens)"/>
+            <circle cx="120" cy="90"  r="38" fill="url(#lensHi)"/>
+            <circle cx="120" cy="90"  r="22" fill="#050506" stroke="rgba(255,255,255,.05)"/>
+            <circle cx="120" cy="90"  r="6"  fill="#ffe7c2" opacity=".7"/>
+          </g>
+          <g>
+            <circle cx="220" cy="90"  r="38" fill="url(#lens)"/>
+            <circle cx="220" cy="90"  r="38" fill="url(#lensHi)"/>
+            <circle cx="220" cy="90"  r="22" fill="#050506" stroke="rgba(255,255,255,.05)"/>
+            <circle cx="220" cy="90"  r="5"  fill="#b9d0ee" opacity=".5"/>
+          </g>
+          <g>
+            <circle cx="170" cy="180" r="44" fill="url(#lens)"/>
+            <circle cx="170" cy="180" r="44" fill="url(#lensHi)"/>
+            <circle cx="170" cy="180" r="26" fill="#050506" stroke="rgba(255,255,255,.05)"/>
+            <circle cx="170" cy="180" r="7"  fill="#ffe7c2" opacity=".6"/>
+          </g>
+          <!-- flash + lidar -->
+          <circle cx="260" cy="190" r="9" fill="#e7ebef"/>
+          <circle cx="260" cy="220" r="7" fill="#1a1c20" stroke="rgba(212,165,116,.35)"/>
+          <!-- labels -->
+          <g class="mono" font-size="9" fill="#6c6f76" letter-spacing="2" font-family="'Geist Mono', monospace">
+            <text x="72"  y="148">24mm · 48MP</text>
+            <text x="192" y="148">120mm · 5×</text>
+            <text x="118" y="238">13mm · ULTRA</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- camera specs grid -->
+    <div class="grid grid-cols-12 gap-5 mt-16">
+      <div class="col-span-12 md:col-span-4 card p-8 tile fx-scale fx-s1">
+        <div class="flex items-baseline justify-between mb-6">
+          <span class="serif text-[48px] leading-none">48<span class="mono text-[14px] text-[var(--mute)] ml-1">MP</span></span>
+          <span class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">FUSION</span>
+        </div>
+        <h3 class="serif text-[22px] mb-2">Gran angular principal</h3>
+        <p class="text-[13px] text-[var(--mute)] leading-[1.65]">Sensor cuádruple pixel, f/1.78. Captura 4× más luz y permite zoom óptico de calidad 2× sin perder un solo detalle.</p>
+      </div>
+      <div class="col-span-12 md:col-span-4 card p-8 tile fx-scale fx-s2">
+        <div class="flex items-baseline justify-between mb-6">
+          <span class="serif text-[48px] leading-none">5×<span class="mono text-[14px] text-[var(--mute)] ml-1">optical</span></span>
+          <span class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">TELE</span>
+        </div>
+        <h3 class="serif text-[22px] mb-2">Teleobjetivo tetraprisma</h3>
+        <p class="text-[13px] text-[var(--mute)] leading-[1.65]">Arquitectura de prisma de cuatro reflexiones. 120 mm equivalente en un cuerpo que cabe en el bolsillo.</p>
+      </div>
+      <div class="col-span-12 md:col-span-4 card p-8 tile fx-scale fx-s3">
+        <div class="flex items-baseline justify-between mb-6">
+          <span class="serif text-[48px] leading-none">ProRes</span>
+          <span class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">4K120</span>
+        </div>
+        <h3 class="serif text-[22px] mb-2">Grabación cinemática</h3>
+        <p class="text-[13px] text-[var(--mute)] leading-[1.65]">Log, HDR Dolby Vision y Academy Color Encoding. El primer móvil listo para post-producción profesional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ CHIP ============================== -->
+<section id="chip" class="relative py-[140px] surface overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(45% 55% at 50% 40%, rgba(212,165,116,.12), transparent 65%);"></div>
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <div class="flex items-baseline justify-between mb-16">
+      <div class="h-eyebrow"><span class="dot"></span>Capítulo 04 · Silicio</div>
+      <span class="mono text-[11px] text-[var(--dim)]">04 / 09</span>
+    </div>
+
+    <div class="text-center">
+      <p class="mono text-[11px] tracking-[0.3em] text-[var(--mute)] mb-6 fx-rise">A18 PRO · 3 NM · 19.000.000.000 TRANSISTORES</p>
+      <h2 class="serif track-tighter text-white mx-auto fx-words" style="font-size: clamp(64px, 11.8vw, 204px); line-height:.88;">
+        <span>Pensado,</span> <span class="serif-it text-[var(--ember)]">literalmente</span><span>,</span><br/>
+        <span>más</span> <span>rápido.</span>
+      </h2>
+    </div>
+
+    <!-- chip visual -->
+    <div class="mt-20 flex justify-center fx-scale fx-s2">
+      <div class="relative">
+        <svg viewBox="0 0 360 360" width="360" height="360" class="max-w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="chipg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1f2126"/>
+              <stop offset="50%" stop-color="#0e1014"/>
+              <stop offset="100%" stop-color="#2a2c32"/>
+            </linearGradient>
+          </defs>
+          <!-- outer ring -->
+          <circle cx="180" cy="180" r="170" fill="none" stroke="rgba(255,255,255,.05)"/>
+          <circle cx="180" cy="180" r="140" fill="none" stroke="rgba(212,165,116,.1)" stroke-dasharray="2 6"/>
+          <!-- die -->
+          <rect x="90" y="90" width="180" height="180" rx="22" fill="url(#chipg)" stroke="rgba(255,255,255,.1)"/>
+          <!-- circuitry -->
+          <g stroke="rgba(212,165,116,.35)" fill="none" stroke-width=".8">
+            <path d="M100 140 H150 V110 H180"/>
+            <path d="M260 140 H210 V120 H195"/>
+            <path d="M100 220 H140 V240 H175"/>
+            <path d="M260 220 H220 V250 H200"/>
+            <path d="M180 100 V130 H200 V155"/>
+          </g>
+          <g fill="rgba(212,165,116,.6)">
+            <circle cx="150" cy="110" r="2"/><circle cx="180" cy="110" r="2"/><circle cx="210" cy="120" r="2"/>
+            <circle cx="140" cy="240" r="2"/><circle cx="175" cy="240" r="2"/><circle cx="220" cy="250" r="2"/>
+          </g>
+          <!-- centre label -->
+          <g text-anchor="middle">
+            <text x="180" y="186" font-family="'Instrument Serif', serif" font-size="48" fill="#e7ebef" font-style="italic">A18</text>
+            <text x="180" y="212" font-family="'Geist Mono', monospace" font-size="10" fill="#8b8e95" letter-spacing="3">PRO</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- performance grid -->
+    <div class="grid grid-cols-12 gap-5 mt-20">
+      <div class="col-span-6 md:col-span-3 card p-6 tile fx-rise fx-s1">
+        <div class="serif text-[48px] leading-none">+40<span class="text-[var(--mute)] mono text-[16px]">%</span></div>
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mt-3">NEURAL ENGINE</div>
+      </div>
+      <div class="col-span-6 md:col-span-3 card p-6 tile fx-rise fx-s2">
+        <div class="serif text-[48px] leading-none">6<span class="text-[var(--mute)] mono text-[16px]">×</span></div>
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mt-3">GPU CORES</div>
+      </div>
+      <div class="col-span-6 md:col-span-3 card p-6 tile fx-rise fx-s3">
+        <div class="serif text-[48px] leading-none">+20<span class="text-[var(--mute)] mono text-[16px]">%</span></div>
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mt-3">CPU PERFORMANCE</div>
+      </div>
+      <div class="col-span-6 md:col-span-3 card p-6 tile fx-rise fx-s4">
+        <div class="serif text-[48px] leading-none">3<span class="text-[var(--mute)] mono text-[16px]">nm</span></div>
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mt-3">PROCESO DE FABRICACIÓN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DISPLAY ============================== -->
+<section id="display" class="relative py-[120px] overflow-hidden">
+  <div class="halo cool"></div>
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <div class="flex items-baseline justify-between mb-16">
+      <div class="h-eyebrow"><span class="dot"></span>Capítulo 05 · Pantalla</div>
+      <span class="mono text-[11px] text-[var(--dim)]">05 / 09</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-10 items-center">
+      <div class="col-span-12 md:col-span-7 fx-slide-l">
+        <!-- display abstract viz -->
+        <div class="card relative overflow-hidden" style="aspect-ratio: 16/10;">
+          <div class="absolute inset-0" style="background:
+            radial-gradient(50% 60% at 30% 20%, rgba(212,165,116,.25), transparent 65%),
+            radial-gradient(60% 80% at 85% 80%, rgba(60,100,180,.2), transparent 65%),
+            linear-gradient(180deg,#0a0b0e,#050507)"></div>
+          <div class="absolute inset-0 stripe opacity-40"></div>
+          <div class="absolute inset-0 flex items-end p-10">
+            <div>
+              <div class="mono text-[10px] tracking-[0.22em] text-[var(--ember)] mb-3">SUPER RETINA XDR</div>
+              <div class="serif text-white" style="font-size: clamp(36px, 5.1vw, 82px); line-height:.95;">2.000 <span class="mono text-[18px] text-[var(--mute)]">nits</span></div>
+              <div class="text-[13px] text-[var(--mute)] mt-2">Brillo máximo al aire libre · 1 nit en modo nocturno</div>
+            </div>
+          </div>
+          <!-- corner markers -->
+          <span class="absolute top-4 left-4 w-4 h-4 border-l border-t border-white/30"></span>
+          <span class="absolute top-4 right-4 w-4 h-4 border-r border-t border-white/30"></span>
+          <span class="absolute bottom-4 left-4 w-4 h-4 border-l border-b border-white/30"></span>
+          <span class="absolute bottom-4 right-4 w-4 h-4 border-r border-b border-white/30"></span>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-5">
+        <h2 class="serif track-tighter text-white fx-words" style="font-size: clamp(36px, 5.5vw, 78px); line-height:.95;">
+          <span>Cada</span> <span>píxel,</span> <span class="serif-it text-[var(--ember)]">un detalle</span><span>.</span>
+        </h2>
+        <p class="mt-6 text-[16px] text-[var(--mute)] leading-[1.75] max-w-[480px] fx-rise fx-s1">
+          Super Retina XDR de 6,9&#8243; con ProMotion a 120 Hz. Always-On. Dynamic Island. True Tone.
+          Un panel OLED fabricado para representar cine con la fidelidad que esperan los coloristas.
+        </p>
+        <dl class="mt-10 grid grid-cols-2 gap-x-8 fx-rise fx-s2">
+          <div class="py-4 border-t hairline">
+            <dt class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">FRECUENCIA</dt>
+            <dd class="serif text-[30px] mt-2">120 <span class="mono text-[14px] text-[var(--mute)]">Hz</span></dd>
+          </div>
+          <div class="py-4 border-t hairline">
+            <dt class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">CONTRASTE</dt>
+            <dd class="serif text-[30px] mt-2">2.000.000 <span class="mono text-[14px] text-[var(--mute)]">:1</span></dd>
+          </div>
+          <div class="py-4 border-t hairline">
+            <dt class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">COLOR</dt>
+            <dd class="serif text-[30px] mt-2">P3 <span class="mono text-[14px] text-[var(--mute)]">wide gamut</span></dd>
+          </div>
+          <div class="py-4 border-t hairline">
+            <dt class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">CRISTAL</dt>
+            <dd class="serif text-[30px] mt-2">Ceramic <span class="serif-it text-[var(--mute)] text-[20px]">Shield</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== INTELLIGENCE =========================== -->
+<section class="relative py-[120px] surface overflow-hidden">
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <div class="flex items-baseline justify-between mb-16">
+      <div class="h-eyebrow"><span class="dot"></span>Capítulo 06 · Apple Intelligence</div>
+      <span class="mono text-[11px] text-[var(--dim)]">06 / 09</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-10 items-start">
+      <div class="col-span-12 md:col-span-8">
+        <h2 class="serif track-tighter text-white fx-words" style="font-size: clamp(46px, 8vw, 144px); line-height:.92;">
+          <span>Un</span> <span>iPhone</span> <span>que</span> <span class="serif-it text-[var(--ember)]">te&nbsp;entiende</span><span>.</span>
+        </h2>
+        <p class="mt-10 text-[16px] text-[var(--mute)] leading-[1.75] max-w-[620px] fx-rise fx-s1">
+          Modelos generativos procesados directamente en el dispositivo. Tus mensajes, tus fotos,
+          tus notas — transformadas por una IA que nunca sale de tu bolsillo.
+          Privacidad cifrada. Sin servidores. Sin compromisos.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-5">
+          <a href="#specs" class="arrow-link text-[13px]"><span>Ver todas las funciones inteligentes</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="mono text-[10px] tracking-[0.22em] text-[var(--dim)]">ES · FR · EN · DE · IT · PT · ZH · JA · KO</span>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-4 fx-slide-r fx-s2">
+        <div class="card p-6">
+          <div class="flex items-start gap-4">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" class="shrink-0">
+              <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(212,165,116,.6)"/>
+              <path d="M20 11 V20 L26 24" stroke="#d4a574" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="serif text-[22px] leading-tight">On-device privacy</div>
+              <div class="text-[13px] text-[var(--mute)] mt-1">Cero datos en la nube por defecto. Tu iPhone es tu caja fuerte.</div>
+            </div>
+          </div>
+          <hr class="border-0 border-t my-6" style="border-color: var(--line);"/>
+          <div class="flex items-start gap-4">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" class="shrink-0">
+              <rect x="6" y="6" width="28" height="28" rx="8" fill="none" stroke="rgba(212,165,116,.6)"/>
+              <path d="M14 24 L18 18 L24 22 L28 14" stroke="#d4a574" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div class="serif text-[22px] leading-tight">Writing Tools</div>
+              <div class="text-[13px] text-[var(--mute)] mt-1">Reescribe, resume y corrige en cualquier app del sistema.</div>
+            </div>
+          </div>
+          <hr class="border-0 border-t my-6" style="border-color: var(--line);"/>
+          <div class="flex items-start gap-4">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" class="shrink-0">
+              <path d="M20 6 L26 14 L34 16 L28 22 L30 32 L20 28 L10 32 L12 22 L6 16 L14 14 Z" fill="none" stroke="rgba(212,165,116,.6)"/>
+            </svg>
+            <div>
+              <div class="serif text-[22px] leading-tight">Image Playground</div>
+              <div class="text-[13px] text-[var(--mute)] mt-1">Crea imágenes a partir de descripciones, sin salir de Mensajes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== SPECS ============================== -->
+<section id="specs" class="relative py-[120px] overflow-hidden">
+  <div class="halo ember"></div>
+  <div class="max-w-[1320px] mx-auto px-6 relative">
+    <div class="flex items-baseline justify-between mb-16">
+      <div class="h-eyebrow"><span class="dot"></span>Capítulo 07 · Ficha técnica</div>
+      <span class="mono text-[11px] text-[var(--dim)]">07 / 09</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-16">
+      <div class="col-span-12 md:col-span-5">
+        <h2 class="serif track-tighter text-white fx-words" style="font-size: clamp(38px, 5.9vw, 86px); line-height:.95;">
+          <span>Todo,</span> <span class="serif-it text-[var(--ember)]">en detalle</span><span>.</span>
+        </h2>
+        <p class="text-[15px] text-[var(--mute)] mt-6 max-w-[420px] leading-[1.7] fx-rise fx-s1">
+          Una lectura completa del dispositivo. Sin tecnicismos de más. Sin ocultar lo importante.
+        </p>
+        <div class="mt-10 card p-6 inline-flex items-center gap-5 fx-scale fx-s2">
+          <div>
+            <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-1">DESCARGAR</div>
+            <div class="serif text-[22px] leading-tight">Hoja técnica PDF</div>
+          </div>
+          <a href="#" class="btn btn-ghost !py-2 !px-4 !text-[12px]">PDF<span class="opacity-60">↓</span></a>
+        </div>
+      </div>
+
+      <dl class="col-span-12 md:col-span-7 fx-rise fx-s2">
+        <div class="spec-row"><dt>Pantalla</dt><dd>OLED Super Retina XDR, 6,9&#8243;, 2868 × 1320 px a 460 ppp, ProMotion 120 Hz, 2.000 nits máx.</dd></div>
+        <div class="spec-row"><dt>Chip</dt><dd>A18 Pro · 6 núcleos CPU, 6 núcleos GPU, Neural Engine de 16 núcleos</dd></div>
+        <div class="spec-row"><dt>Cámara principal</dt><dd>48 MP Fusion · f/1,78 · OIS por desplazamiento de sensor de 2ª generación</dd></div>
+        <div class="spec-row"><dt>Cámaras secundarias</dt><dd>Ultra gran angular 48 MP f/2,2 · Teleobjetivo tetraprisma 12 MP f/2,8 · Zoom óptico 5×</dd></div>
+        <div class="spec-row"><dt>Vídeo</dt><dd>ProRes 4K a 120 fps · Dolby Vision HDR · Academy Color Encoding System</dd></div>
+        <div class="spec-row"><dt>Conectividad</dt><dd>USB-C 3.2 (10 Gb/s) · Wi-Fi 7 · Bluetooth 5.3 · Thread · Banda ultra ancha 2ª gen</dd></div>
+        <div class="spec-row"><dt>Batería</dt><dd>Hasta 33 h reproducción de vídeo · Carga rápida USB-C · MagSafe 25 W</dd></div>
+        <div class="spec-row"><dt>Resistencia</dt><dd>IP68 · 6 m durante 30 min · Ceramic Shield frontal · Titanio grado 5</dd></div>
+        <div class="spec-row"><dt>Capacidad</dt><dd>256 GB · 512 GB · 1 TB</dd></div>
+        <div class="spec-row"><dt>Dimensiones</dt><dd>163,0 × 77,6 × 8,25 mm · 199 g</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ BUY =============================== -->
+<section id="buy" class="relative py-[140px] surface overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(60% 60% at 50% 100%, rgba(212,165,116,.18), transparent 70%);"></div>
+  <div class="max-w-[1320px] mx-auto px-6 relative text-center">
+    <div class="h-eyebrow justify-center inline-flex"><span class="dot"></span>Capítulo 09 · Disponibilidad</div>
+    <h2 class="serif track-tighter text-white mx-auto mt-6 fx-words" style="font-size: clamp(64px, 11vw, 187px); line-height:.88;">
+      <span>Llévatelo</span> <span>a</span> <span class="serif-it text-[var(--ember)]">casa</span><span>.</span>
+    </h2>
+    <p class="text-[16px] text-[var(--mute)] mt-8 max-w-[520px] mx-auto leading-[1.75] fx-rise fx-s1">
+      Envío gratis en 24 horas. Dos años de garantía Apple. Financiación sin intereses hasta 36 meses.
+    </p>
+
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-[920px] mx-auto text-left">
+      <div class="card p-6 tile fx-scale fx-s1">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-6">256 GB</div>
+        <div class="serif text-[36px] leading-none">1.469 €</div>
+        <div class="text-[12px] text-[var(--mute)] mt-2">o 40,80 €/mes · 36 meses</div>
+      </div>
+      <div class="card p-6 tile relative fx-scale fx-s2">
+        <span class="absolute top-4 right-4 mono text-[10px] text-[var(--ember)] border border-[rgba(212,165,116,.4)] rounded-full px-2 py-1">RECOMENDADO</span>
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-6">512 GB</div>
+        <div class="serif text-[36px] leading-none">1.719 €</div>
+        <div class="text-[12px] text-[var(--mute)] mt-2">o 47,75 €/mes · 36 meses</div>
+      </div>
+      <div class="card p-6 tile fx-scale fx-s3">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-6">1 TB</div>
+        <div class="serif text-[36px] leading-none">1.969 €</div>
+        <div class="text-[12px] text-[var(--mute)] mt-2">o 54,70 €/mes · 36 meses</div>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-wrap gap-4 justify-center">
+      <a href="#" class="btn btn-primary">Comprar iPhone 16 Pro Max<span aria-hidden="true">→</span></a>
+      <a href="#" class="btn btn-ghost">Llévate uno a casa para probarlo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="border-t hairline pt-16 pb-10" style="background: var(--ink-2);">
+  <div class="max-w-[1320px] mx-auto px-6">
+    <div class="grid grid-cols-12 gap-8">
+      <div class="col-span-12 md:col-span-4">
+        <div class="serif text-[30px] track-tight">
+          iPhone <span class="serif-it text-[var(--ember)]">16 Pro Max</span>
+        </div>
+        <p class="text-[13px] text-[var(--mute)] mt-3 max-w-[320px] leading-[1.65]">
+          Titanio negro. Forjado para durar. Disponible desde el 22 de septiembre.
+        </p>
+      </div>
+      <div class="col-span-6 md:col-span-2">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-4">EXPLORAR</div>
+        <ul class="space-y-2 text-[13px] text-[var(--mute)]">
+          <li><a href="#titanium" class="hover:text-white transition-colors">Titanio</a></li>
+          <li><a href="#camera" class="hover:text-white transition-colors">Cámara</a></li>
+          <li><a href="#chip" class="hover:text-white transition-colors">Chip A18 Pro</a></li>
+          <li><a href="#display" class="hover:text-white transition-colors">Pantalla</a></li>
+        </ul>
+      </div>
+      <div class="col-span-6 md:col-span-2">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-4">COMPRAR</div>
+        <ul class="space-y-2 text-[13px] text-[var(--mute)]">
+          <li><a href="#buy" class="hover:text-white transition-colors">Configurar</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Comparar modelos</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Financiación</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Reservar en tienda</a></li>
+        </ul>
+      </div>
+      <div class="col-span-12 md:col-span-4">
+        <div class="mono text-[10px] tracking-[0.22em] text-[var(--dim)] mb-4">BOLETÍN</div>
+        <form class="flex gap-2" onsubmit="event.preventDefault()">
+          <input type="email" required placeholder="tu@correo.com"
+                 class="flex-1 bg-transparent border hairline rounded-full px-4 py-2 text-[13px] text-white placeholder:text-[var(--dim)] focus:outline-none focus:border-[var(--ember)] transition-colors"/>
+          <button class="btn btn-ember !py-2 !px-4 !text-[12px]">Suscribir</button>
+        </form>
+        <p class="text-[11px] text-[var(--dim)] mt-3">Recibirás novedades cuando los lance Apple. Nunca antes.</p>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-6 border-t hairline flex flex-wrap items-center justify-between gap-3 text-[11px] text-[var(--dim)]">
+      <div class="mono tracking-[0.2em] uppercase">© 2026 · Landing conceptual · No afiliada a Apple Inc.</div>
+      <div class="flex items-center gap-5">
+        <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+        <a href="#" class="hover:text-white transition-colors">Términos</a>
+        <a href="#" class="hover:text-white transition-colors">Cookies</a>
+        <span class="mono">v01.iv</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // soft cursor glow following pointer
+  (function(){
+    const glow = document.getElementById('cursorGlow');
+    if (!glow) return;
+    let x = window.innerWidth/2, y = window.innerHeight/2;
+    let tx = x, ty = y;
+    window.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+    window.addEventListener('pointerleave', () => { glow.style.opacity = '0'; });
+    window.addEventListener('pointerenter', () => { glow.style.opacity = '.35'; });
+    function loop(){
+      x += (tx - x) * .08;
+      y += (ty - y) * .08;
+      glow.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  // scroll-triggered reveals
+  (function(){
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.fx-rise,.fx-slide-l,.fx-slide-r,.fx-scale,.fx-words').forEach(el => el.classList.add('in-view'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.fx-rise,.fx-slide-l,.fx-slide-r,.fx-scale,.fx-words').forEach(el => io.observe(el));
+  })();
+</script>
+</body>
+</html>

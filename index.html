@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nike Dunk Low · Peach Cream — Summer Issue 26</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:ital,wght@0,400..900;1,400..900&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#FF9F8A;
+    --peach:#FFB5A0;
+    --apricot:#FFD8A8;
+    --cream:#FFF3C7;
+    --paper:#FFF6E4;
+    --ink:#2A1714;
+    --ember:#C0473A;
+  }
+  *{-webkit-font-smoothing:antialiased}
+  html,body{background:var(--paper);color:var(--ink);font-family:'Archivo',sans-serif;}
+  .font-display{font-family:'Fraunces',serif;font-variation-settings:"SOFT" 30,"WONK" 1;}
+  .font-script{font-family:'Shrikhand',cursive;font-style:italic;}
+  .font-sans{font-family:'Archivo',sans-serif;}
+
+  /* Grain overlay */
+  .grain::before{
+    content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.25;
+    background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Radial gradient mesh */
+  .mesh{
+    background:
+      radial-gradient(80% 60% at 15% 10%, rgba(255,159,138,.85), transparent 60%),
+      radial-gradient(60% 50% at 90% 0%, rgba(255,216,168,.9), transparent 55%),
+      radial-gradient(70% 70% at 100% 100%, rgba(255,181,160,.8), transparent 60%),
+      radial-gradient(50% 50% at 25% 95%, rgba(255,243,199,.95), transparent 55%),
+      linear-gradient(180deg, #FFE3C3 0%, #FFC9AF 60%, #FF9F8A 100%);
+  }
+  .chip{box-shadow: inset 0 0 0 1px rgba(42,23,20,.18);}
+
+  /* Tight editorial tracking for large type */
+  .track-tight{letter-spacing:-0.045em}
+  .track-tighter{letter-spacing:-0.06em}
+  .track-loose{letter-spacing:0.26em}
+
+  /* Marquee */
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-track{animation:marquee 34s linear infinite;will-change:transform}
+
+  /* Sunburst */
+  .sunburst{
+    background:
+      repeating-conic-gradient(from 0deg at 50% 50%,
+        rgba(192,71,58,.9) 0deg 6deg, transparent 6deg 12deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0 48%, transparent 52%);
+            mask-image: radial-gradient(circle, #000 0 48%, transparent 52%);
+  }
+
+  /* Hero shoe "platform" shadow */
+  .platform-shadow{
+    filter: drop-shadow(0 30px 22px rgba(192,71,58,.28))
+            drop-shadow(0 60px 40px rgba(192,71,58,.18));
+  }
+
+  /* Ticket stub edge */
+  .stub{
+    --d:14px;
+    -webkit-mask:
+      radial-gradient(var(--d) at var(--d) 50%, #0000 98%, #000) calc(-1*var(--d));
+            mask:
+      radial-gradient(var(--d) at var(--d) 50%, #0000 98%, #000) calc(-1*var(--d));
+  }
+
+  /* Button */
+  .btn-ink{background:var(--ink);color:var(--cream);transition:transform .35s cubic-bezier(.2,.9,.2,1.2), background .3s}
+  .btn-ink:hover{transform:translateY(-2px) rotate(-.5deg);background:var(--ember)}
+  .btn-ink:active{transform:translateY(0)}
+  .btn-ink:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+
+  .pill{transition:transform .3s cubic-bezier(.2,.9,.2,1.2), background .3s, color .3s}
+  .pill:hover{transform:translateY(-2px)}
+
+  /* Color swatch ring */
+  .swatch{transition:transform .35s cubic-bezier(.2,.9,.2,1.2), box-shadow .3s}
+  .swatch:hover{transform:scale(1.08) rotate(-3deg)}
+  .swatch.active{box-shadow:0 0 0 3px var(--paper), 0 0 0 5px var(--ink)}
+
+  /* Size cell */
+  .size{transition:background .25s, color .25s, transform .25s}
+  .size:hover{background:var(--coral);color:var(--ink)}
+  .size.sel{background:var(--ink);color:var(--cream)}
+
+  /* Reveal on load */
+  @keyframes rise{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .rise{opacity:0;animation:rise .9s cubic-bezier(.2,.9,.2,1.05) forwards}
+  .d-1{animation-delay:.05s}.d-2{animation-delay:.18s}.d-3{animation-delay:.32s}
+  .d-4{animation-delay:.46s}.d-5{animation-delay:.6s}.d-6{animation-delay:.74s}
+
+  /* Hero title stagger — ported from framer-motion TextFive:
+     container 1s initial delay, 0.8s stagger; item y:20→0, opacity 0→1, 1.2s ease-out */
+  @keyframes tf-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .tf-item{opacity:0;will-change:transform,opacity;animation:tf-rise 1.2s cubic-bezier(0,0,.2,1) forwards}
+  .tf-1{animation-delay:1s}
+  .tf-2{animation-delay:1.8s}
+  .tf-3{animation-delay:2.6s}
+
+  /* Slow spin */
+  @keyframes spin-slow{to{transform:rotate(360deg)}}
+  .spin-slow{animation:spin-slow 22s linear infinite}
+
+  /* Cross hatch edge */
+  .hatched{
+    background-image: repeating-linear-gradient(45deg, rgba(42,23,20,.8) 0 1px, transparent 1px 6px);
+  }
+
+  /* Sticker rotate */
+  .sticker{transform-origin:center;transition:transform .5s cubic-bezier(.2,.9,.2,1.2)}
+  .sticker:hover{transform:rotate(0deg) scale(1.04)}
+
+  /* Custom cursor dot on hero */
+  .hero-cursor{cursor:crosshair}
+
+  /* Sunset diagonal stripes */
+  .stripes{
+    background:repeating-linear-gradient(-8deg,
+      var(--coral) 0 42px,
+      var(--peach) 42px 84px,
+      var(--apricot) 84px 126px,
+      var(--cream) 126px 168px);
+  }
+
+  /* Subtle underline draw */
+  .underline-draw{background-image:linear-gradient(var(--ember),var(--ember));background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%;}
+
+  /* Tag scratch */
+  .tag-note{transform:rotate(-3deg)}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ============== NAV ============== -->
+<header class="relative z-40">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between text-[13px]">
+    <div class="flex items-center gap-3">
+      <!-- Swoosh -->
+      <svg viewBox="0 0 48 18" class="w-11 h-auto" aria-hidden="true">
+        <path d="M47 1.2C34 8.2 22.7 12 14.5 12 7 12 3.5 9 3 4.5 2.8 2.8 3.6 1.3 5.3.3c-.7 1-1 2-.9 3 .3 3.2 3.7 5.1 10.4 5.1 6.1 0 18.9-3.1 32.2-7.2Z" fill="#2A1714"/>
+      </svg>
+      <span class="font-display font-black tracking-tighter text-xl leading-none">Nike.</span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 font-sans font-medium text-[13px] track-loose uppercase">
+      <a href="#" class="hover:text-[var(--ember)] transition">Shop</a>
+      <a href="#" class="hover:text-[var(--ember)] transition">Stories</a>
+      <a href="#product" class="hover:text-[var(--ember)] transition">The Dunk</a>
+      <a href="#" class="hover:text-[var(--ember)] transition">Support</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <button class="hidden md:flex items-center gap-2 font-sans font-medium uppercase track-loose text-[12px] hover:text-[var(--ember)]">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Search
+      </button>
+      <button class="relative font-sans text-[12px] uppercase track-loose font-semibold">
+        Bag <span class="absolute -top-2 -right-3 bg-[var(--ember)] text-[var(--cream)] text-[10px] w-4 h-4 grid place-items-center rounded-full">1</span>
+      </button>
+    </div>
+  </div>
+  <div class="h-px bg-[rgba(42,23,20,.18)]"></div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="relative overflow-hidden hero-cursor">
+  <div class="mesh grain relative">
+    <!-- sun burst behind shoe -->
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[58%] w-[92vw] max-w-[900px] aspect-square sunburst opacity-30 spin-slow pointer-events-none"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-12 md:pt-16 pb-10 md:pb-20">
+      <!-- Issue strip -->
+      <div class="flex items-center justify-between text-[11px] uppercase track-loose font-semibold rise d-1">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-2 h-2 rounded-full bg-[var(--ember)] animate-pulse"></span>
+          <span>Summer Issue · Vol. 07</span>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+          <span>Drops 04 · 19 · 2026</span>
+          <span class="opacity-40">/</span>
+          <span>Edition 001 of 824</span>
+        </div>
+      </div>
+
+      <!-- Big editorial title -->
+      <div class="relative mt-8 md:mt-12">
+        <h1 class="font-display font-black track-tighter leading-[.86] text-[20vw] md:text-[14vw] lg:text-[190px] text-[var(--ink)]">
+          <span class="block tf-item tf-1">Peach</span>
+          <span class="block italic font-script text-[var(--ember)] pl-[8vw] md:pl-[14vw] -mt-[2vw] tf-item tf-2" style="font-style:italic;">&nbsp;Cream&nbsp;</span>
+          <span class="block text-right tf-item tf-3">Dunk<span class="align-top text-[40%] font-sans font-semibold tracking-normal ml-3">™</span></span>
+        </h1>
+
+        <!-- SHOE IMAGE (placeholder — swap for real product shot) -->
+        <div class="absolute right-[2vw] md:right-[4vw] top-[30%] md:top-[22%] w-[50vw] md:w-[46vw] max-w-[640px] platform-shadow rise d-3 pointer-events-none">
+          <img src="https://placehold.co/1200x780/FFB5A0/2A1714?text=%E2%80%A2+Nike+Dunk+Low+%E2%80%A2%0A%22Peach+Cream%22&font=playfair" alt="Nike Dunk Low Peach Cream" class="w-full h-auto rotate-[-6deg]" />
+        </div>
+
+        <!-- Sticker -->
+        <div class="sticker absolute left-[44%] md:left-[38%] top-[-2%] md:top-[-6%] w-28 h-28 md:w-36 md:h-36 rounded-full bg-[var(--ink)] text-[var(--cream)] grid place-items-center rotate-[-14deg] rise d-4">
+          <div class="text-center">
+            <div class="font-script text-xl md:text-2xl leading-none">juicy</div>
+            <div class="font-display italic text-[10px] uppercase track-loose mt-1">limited</div>
+            <div class="font-display font-black text-3xl md:text-4xl leading-none mt-1">24</div>
+            <div class="font-sans text-[9px] uppercase track-loose mt-1">hrs only</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caption row -->
+      <div class="mt-[18vw] md:mt-[10vw] grid md:grid-cols-12 gap-8 md:gap-6 items-end relative">
+        <div class="md:col-span-4 rise d-4">
+          <div class="text-[11px] uppercase track-loose font-semibold opacity-70 mb-3">The Story · §01</div>
+          <p class="font-display text-[17px] md:text-lg leading-[1.55] max-w-sm">
+            A sorbet-soft take on the court classic. Tumbled leather in <em>coral blush</em>, a whisper of <em>apricot suede</em>, laces dipped in warm cream — softer than a sunset, louder on the feet.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 md:col-start-6 flex items-end gap-4 rise d-5">
+          <div>
+            <div class="text-[11px] uppercase track-loose font-semibold opacity-70 mb-2">Retail</div>
+            <div class="font-display font-black text-5xl md:text-6xl leading-none track-tight">$124</div>
+            <div class="text-[11px] uppercase track-loose mt-2 opacity-70">or 4 × $31 · interest-free</div>
+          </div>
+          <div class="tag-note ml-2 chip bg-[var(--cream)] px-3 py-2 rounded-sm font-sans text-[11px] uppercase track-loose font-bold">
+            Member pre-drop
+          </div>
+        </div>
+
+        <div class="md:col-span-3 md:col-start-10 flex flex-col gap-3 rise d-6">
+          <a href="#product" class="btn-ink inline-flex items-center justify-center gap-3 px-7 py-5 font-sans font-bold uppercase track-loose text-[12px]">
+            Claim a pair
+            <svg width="18" height="12" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 8h22M16 1l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="pill inline-flex items-center justify-center gap-2 bg-transparent text-[var(--ink)] px-7 py-4 font-sans font-semibold uppercase track-loose text-[11px] chip rounded-full hover:bg-[var(--ink)] hover:text-[var(--cream)]">
+            Watch film · 1:24
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bottom stripe -->
+    <div class="relative h-[2px] bg-[var(--ink)]"></div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="bg-[var(--ink)] text-[var(--cream)] py-5 overflow-hidden">
+    <div class="flex whitespace-nowrap marquee-track font-display italic text-4xl md:text-5xl track-tight">
+      <span class="px-8">Peach Cream</span><span class="px-8 text-[var(--coral)]">✺</span>
+      <span class="px-8">Low Pro, High Summer</span><span class="px-8 text-[var(--apricot)]">✺</span>
+      <span class="px-8 font-script not-italic text-[var(--peach)]">sorbet szn</span><span class="px-8">✺</span>
+      <span class="px-8">Dunk Low · 2026</span><span class="px-8 text-[var(--coral)]">✺</span>
+      <!-- duplicate for loop -->
+      <span class="px-8">Peach Cream</span><span class="px-8 text-[var(--coral)]">✺</span>
+      <span class="px-8">Low Pro, High Summer</span><span class="px-8 text-[var(--apricot)]">✺</span>
+      <span class="px-8 font-script not-italic text-[var(--peach)]">sorbet szn</span><span class="px-8">✺</span>
+      <span class="px-8">Dunk Low · 2026</span><span class="px-8 text-[var(--coral)]">✺</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRODUCT DETAIL ============== -->
+<section id="product" class="relative">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28 grid md:grid-cols-12 gap-10">
+
+    <!-- LEFT: gallery -->
+    <div class="md:col-span-7 relative">
+      <div class="grid grid-cols-6 grid-rows-6 gap-3 h-[640px]">
+        <div class="col-span-6 row-span-4 rounded-[28px] bg-[var(--peach)] grain relative overflow-hidden">
+          <img src="https://placehold.co/1200x800/FFB5A0/2A1714?text=Side+Profile&font=playfair" class="w-full h-full object-cover mix-blend-multiply" alt="Side profile"/>
+          <div class="absolute top-5 left-5 text-[11px] uppercase track-loose font-bold bg-[var(--ink)] text-[var(--cream)] px-3 py-1.5">Plate · 01</div>
+          <div class="absolute bottom-5 right-5 font-script text-2xl text-[var(--ink)]">the silhouette</div>
+        </div>
+        <div class="col-span-3 row-span-2 rounded-[22px] bg-[var(--apricot)] grain relative overflow-hidden">
+          <img src="https://placehold.co/600x400/FFD8A8/2A1714?text=Heel+Stitch&font=playfair" class="w-full h-full object-cover mix-blend-multiply" alt="Heel"/>
+          <div class="absolute top-3 left-3 text-[11px] uppercase track-loose font-bold">Plate · 02</div>
+        </div>
+        <div class="col-span-3 row-span-2 rounded-[22px] bg-[var(--cream)] grain relative overflow-hidden">
+          <img src="https://placehold.co/600x400/FFF3C7/2A1714?text=Tongue+Tag&font=playfair" class="w-full h-full object-cover mix-blend-multiply" alt="Tongue"/>
+          <div class="absolute top-3 left-3 text-[11px] uppercase track-loose font-bold">Plate · 03</div>
+        </div>
+      </div>
+
+      <!-- Notes under gallery -->
+      <div class="mt-8 grid grid-cols-3 gap-6 text-[12px] leading-relaxed">
+        <div>
+          <div class="font-display italic font-black text-lg mb-1">Overlays</div>
+          <p>Tumbled nubuck in coral, dyed in small lots. No two pairs identical.</p>
+        </div>
+        <div>
+          <div class="font-display italic font-black text-lg mb-1">Base</div>
+          <p>Soft-milled leather, hand-finished with beeswax for a warm glow.</p>
+        </div>
+        <div>
+          <div class="font-display italic font-black text-lg mb-1">Sole</div>
+          <p>Butter-cream rubber cup sole, stitched — not glued — at the heel.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: spec sheet -->
+    <div class="md:col-span-5 md:pl-6">
+      <div class="text-[11px] uppercase track-loose font-semibold opacity-70 mb-4">§02 · The Details</div>
+      <h2 class="font-display font-black track-tighter text-6xl md:text-7xl leading-[.9]">
+        A quiet riot<br/>
+        <span class="font-script text-[var(--ember)] text-[85%]">of flavor.</span>
+      </h2>
+      <p class="font-display text-lg leading-[1.6] mt-6 max-w-md">
+        The Dunk has always been the canvas. We dipped this one in sunrise — four warm tones layered like jam on toast, finished with a matte cream swoosh you can feel before you see.
+      </p>
+
+      <!-- palette chips -->
+      <div class="mt-10">
+        <div class="text-[11px] uppercase track-loose font-bold mb-4">Colorway · "Peach Cream"</div>
+        <div class="flex items-end gap-4">
+          <div class="text-center">
+            <div class="w-16 h-24 rounded-t-full chip" style="background:var(--coral)"></div>
+            <div class="text-[10px] uppercase track-loose mt-2 font-bold">Blush</div>
+            <div class="text-[10px] opacity-60">#FF9F8A</div>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-28 rounded-t-full chip" style="background:var(--peach)"></div>
+            <div class="text-[10px] uppercase track-loose mt-2 font-bold">Peach</div>
+            <div class="text-[10px] opacity-60">#FFB5A0</div>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-32 rounded-t-full chip" style="background:var(--apricot)"></div>
+            <div class="text-[10px] uppercase track-loose mt-2 font-bold">Apricot</div>
+            <div class="text-[10px] opacity-60">#FFD8A8</div>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-36 rounded-t-full chip" style="background:var(--cream)"></div>
+            <div class="text-[10px] uppercase track-loose mt-2 font-bold">Cream</div>
+            <div class="text-[10px] opacity-60">#FFF3C7</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size selector -->
+      <div class="mt-10">
+        <div class="flex items-baseline justify-between">
+          <div class="text-[11px] uppercase track-loose font-bold">Select Size · US</div>
+          <a href="#" class="text-[11px] uppercase track-loose underline underline-offset-4 hover:text-[var(--ember)]">Size guide</a>
+        </div>
+        <div class="grid grid-cols-6 gap-2 mt-4">
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">6</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">6.5</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">7</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">7.5</button>
+          <button class="size sel chip py-3 font-sans font-semibold text-sm rounded-sm">8</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">8.5</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">9</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">9.5</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">10</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">10.5</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm">11</button>
+          <button class="size chip py-3 font-sans font-semibold text-sm rounded-sm opacity-40 line-through cursor-not-allowed">11.5</button>
+        </div>
+      </div>
+
+      <div class="mt-8 flex items-center gap-3">
+        <button class="btn-ink flex-1 inline-flex items-center justify-center gap-3 px-7 py-5 font-sans font-bold uppercase track-loose text-[12px]">
+          Add to bag · $124
+        </button>
+        <button class="pill chip rounded-full w-14 h-14 grid place-items-center hover:bg-[var(--ink)] hover:text-[var(--cream)]" aria-label="Save">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.6a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.07a5.5 5.5 0 0 0-7.78 7.78l1.06 1.07L12 21.23l7.78-7.78 1.06-1.07a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+        </button>
+      </div>
+      <p class="text-[11px] uppercase track-loose opacity-70 mt-3">Free shipping · 30 day returns · Nike Members ship priority</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== FEATURE TICKET STRIP ============== -->
+<section class="relative">
+  <div class="stripes relative grain">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 grid md:grid-cols-4 gap-4">
+      <!-- Ticket 1 -->
+      <div class="bg-[var(--paper)] chip rounded-[18px] p-6 relative">
+        <div class="font-script text-[var(--ember)] text-2xl leading-none">No. 01</div>
+        <div class="font-display font-black track-tight text-3xl mt-2">Tumbled</div>
+        <div class="font-display font-black track-tight text-3xl italic text-[var(--ember)] -mt-1">leather</div>
+        <p class="text-[12px] leading-relaxed mt-3 opacity-80">Each upper is tumbled for 40 minutes to break in the grain before it reaches you.</p>
+      </div>
+      <div class="bg-[var(--paper)] chip rounded-[18px] p-6 relative">
+        <div class="font-script text-[var(--ember)] text-2xl leading-none">No. 02</div>
+        <div class="font-display font-black track-tight text-3xl mt-2">Cushion</div>
+        <div class="font-display font-black track-tight text-3xl italic text-[var(--ember)] -mt-1">+ court</div>
+        <p class="text-[12px] leading-relaxed mt-3 opacity-80">Low-profile foam mid, stitched cup sole. Made to live on sidewalks, not shelves.</p>
+      </div>
+      <div class="bg-[var(--paper)] chip rounded-[18px] p-6 relative">
+        <div class="font-script text-[var(--ember)] text-2xl leading-none">No. 03</div>
+        <div class="font-display font-black track-tight text-3xl mt-2">Heritage</div>
+        <div class="font-display font-black track-tight text-3xl italic text-[var(--ember)] -mt-1">since '85</div>
+        <p class="text-[12px] leading-relaxed mt-3 opacity-80">The original Be True to Your School pattern, softened for a summer palette.</p>
+      </div>
+      <div class="bg-[var(--paper)] chip rounded-[18px] p-6 relative">
+        <div class="font-script text-[var(--ember)] text-2xl leading-none">No. 04</div>
+        <div class="font-display font-black track-tight text-3xl mt-2">Small</div>
+        <div class="font-display font-black track-tight text-3xl italic text-[var(--ember)] -mt-1">batch</div>
+        <p class="text-[12px] leading-relaxed mt-3 opacity-80">824 pairs worldwide. Numbered tongue tag. No restock when they're gone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== QUOTE / EDITORIAL ============== -->
+<section class="relative bg-[var(--paper)]">
+  <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-24 md:py-32 text-center">
+    <div class="text-[11px] uppercase track-loose font-semibold opacity-70 mb-8">§03 · Field notes</div>
+    <blockquote class="font-display italic font-light text-3xl md:text-6xl leading-[1.05] track-tight">
+      <span class="font-script not-italic text-[var(--ember)]">"</span>They feel like a <span class="underline-draw">warm afternoon</span> — the kind where the ice in your drink <em class="font-script not-italic text-[var(--ember)]">melts slow</em>, and no one's checking the time.<span class="font-script not-italic text-[var(--ember)]">"</span>
+    </blockquote>
+    <div class="mt-10 flex flex-col items-center gap-1">
+      <div class="w-10 h-px bg-[var(--ink)]"></div>
+      <div class="font-sans text-[11px] uppercase track-loose font-bold mt-3">Sana Ortega</div>
+      <div class="font-sans text-[11px] opacity-70">Senior Designer · Nike SB</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== LIFESTYLE SPLIT ============== -->
+<section class="relative bg-[var(--ink)] text-[var(--cream)] overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-24 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-5 rise">
+      <div class="text-[11px] uppercase track-loose font-semibold opacity-70 mb-4" style="color:var(--apricot)">§04 · On foot</div>
+      <h3 class="font-display font-black track-tighter text-5xl md:text-6xl leading-[.92]">
+        Worn like you<br/>
+        <span class="font-script" style="color:var(--coral)">mean it.</span>
+      </h3>
+      <p class="font-display text-lg leading-[1.6] mt-6 opacity-90 max-w-md">
+        Styled on and off the court by the people who actually wear them — skaters, florists, baristas, night-owl illustrators. See the lookbook.
+      </p>
+      <div class="mt-8 flex gap-3">
+        <a class="btn-ink inline-flex items-center gap-3 px-6 py-4 font-sans font-bold uppercase track-loose text-[12px]" style="background:var(--coral);color:var(--ink)">
+          View lookbook
+          <svg width="16" height="11" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 8h22M16 1l7 7-7 7"/></svg>
+        </a>
+        <a class="pill inline-flex items-center gap-2 px-6 py-4 font-sans font-semibold uppercase track-loose text-[11px] rounded-full border border-[var(--cream)]/40 hover:bg-[var(--cream)] hover:text-[var(--ink)]">
+          #peachcreamdunk
+        </a>
+      </div>
+    </div>
+
+    <div class="md:col-span-7 grid grid-cols-6 gap-3 h-[540px] relative">
+      <div class="col-span-4 row-span-2 rounded-[24px] overflow-hidden relative grain">
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55))"></div>
+        <img src="https://placehold.co/900x900/FF9F8A/2A1714?text=On-foot+01&font=playfair" class="w-full h-full object-cover mix-blend-multiply"/>
+        <div class="absolute bottom-4 left-5 font-script text-2xl" style="color:var(--cream)">roof, 6pm</div>
+      </div>
+      <div class="col-span-2 row-span-1 rounded-[20px] overflow-hidden relative grain">
+        <img src="https://placehold.co/500x260/FFD8A8/2A1714?text=Detail&font=playfair" class="w-full h-full object-cover mix-blend-multiply"/>
+      </div>
+      <div class="col-span-2 row-span-1 rounded-[20px] overflow-hidden relative grain">
+        <img src="https://placehold.co/500x260/FFB5A0/2A1714?text=Lace+Detail&font=playfair" class="w-full h-full object-cover mix-blend-multiply"/>
+      </div>
+      <div class="col-span-6 rounded-[20px] overflow-hidden relative grain">
+        <img src="https://placehold.co/1400x360/FFF3C7/2A1714?text=Studio+Still&font=playfair" class="w-full h-full object-cover mix-blend-multiply"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA / NEWSLETTER ============== -->
+<section class="relative bg-[var(--coral)] text-[var(--ink)] grain overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-24 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7">
+      <div class="text-[11px] uppercase track-loose font-semibold opacity-70 mb-5">§05 · The drop list</div>
+      <h3 class="font-display font-black track-tighter text-6xl md:text-8xl leading-[.86]">
+        First in line?<br/>
+        <span class="font-script text-[var(--paper)]">tell us.</span>
+      </h3>
+      <p class="font-display text-lg leading-[1.6] mt-6 max-w-lg">
+        Members get 12-hour early access, raffle entries for sold-out colorways, and the occasional handwritten note. No spam — we're not monsters.
+      </p>
+    </div>
+    <form class="md:col-span-5 md:pl-4 flex flex-col gap-3">
+      <label class="text-[11px] uppercase track-loose font-bold">Email address</label>
+      <div class="flex gap-2">
+        <input type="email" placeholder="you@sunrise.com" class="flex-1 bg-[var(--paper)] px-5 py-5 rounded-sm font-sans text-sm chip focus:outline-none focus:ring-2 focus:ring-[var(--ink)]"/>
+        <button class="btn-ink px-7 py-5 font-sans font-bold uppercase track-loose text-[12px]">Join</button>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] opacity-80 mt-2">
+        <input type="checkbox" class="accent-[var(--ink)]" checked/> Send me drop reminders · US/CA only
+      </div>
+    </form>
+  </div>
+
+  <!-- decorative oversize word -->
+  <div class="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 font-display font-black track-tighter text-[30vw] leading-none opacity-10 whitespace-nowrap select-none">
+    PEACH CREAM
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="bg-[var(--ink)] text-[var(--cream)]">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 pt-20 pb-8">
+    <div class="flex items-end justify-between gap-10 flex-wrap">
+      <div>
+        <svg viewBox="0 0 48 18" class="w-14 h-auto mb-6" aria-hidden="true">
+          <path d="M47 1.2C34 8.2 22.7 12 14.5 12 7 12 3.5 9 3 4.5 2.8 2.8 3.6 1.3 5.3.3c-.7 1-1 2-.9 3 .3 3.2 3.7 5.1 10.4 5.1 6.1 0 18.9-3.1 32.2-7.2Z" fill="#FFF3C7"/>
+        </svg>
+        <div class="font-display italic font-black text-5xl md:text-7xl track-tighter leading-none">Just<br/><span class="font-script" style="color:var(--coral)">do it,</span><br/>softly.</div>
+      </div>
+      <div class="grid grid-cols-3 gap-12 text-[12px]">
+        <div>
+          <div class="uppercase track-loose font-bold mb-4" style="color:var(--apricot)">Shop</div>
+          <ul class="space-y-2 opacity-90">
+            <li><a href="#" class="hover:text-[var(--coral)]">New Arrivals</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Men</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Women</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Kids</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Sale</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="uppercase track-loose font-bold mb-4" style="color:var(--apricot)">Help</div>
+          <ul class="space-y-2 opacity-90">
+            <li><a href="#" class="hover:text-[var(--coral)]">Order Status</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Shipping</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Returns</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Payment Options</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="uppercase track-loose font-bold mb-4" style="color:var(--apricot)">Nike</div>
+          <ul class="space-y-2 opacity-90">
+            <li><a href="#" class="hover:text-[var(--coral)]">About</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">News</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Careers</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Investors</a></li>
+            <li><a href="#" class="hover:text-[var(--coral)]">Sustainability</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-6 border-t border-[var(--cream)]/20 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase track-loose opacity-70">
+      <div>© 2026 Nike, Inc. · Peach Cream is a fictional editorial concept · Colorway inspired by Nike Dunk Low.</div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-[var(--coral)]">Privacy</a>
+        <a href="#" class="hover:text-[var(--coral)]">Terms</a>
+        <a href="#" class="hover:text-[var(--coral)]">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // size selector
+  document.querySelectorAll('.size:not(.opacity-40)').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.size').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+    });
+  });
+</script>
+</body>
+</html>
